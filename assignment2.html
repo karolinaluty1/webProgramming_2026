@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 2 - GlowCheck Layout | Karolina Luty</title>
+    <style>
+        *{
+            box-sizing:border-box;
+
+        }
+        html {
+            font-size: 16px;
+        }
+
+        body {
+            background-color: #fdf6f0;
+            margin: 0;
+            padding: 0;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            color: #2b1d1d;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background-color: brown;
+            color: aliceblue;
+            padding: 1rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+           
+        }
+
+        header p {
+            margin: 0;
+            font-family: Georgia,'Times new Roman', Times, serif;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+        
+        nav ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: aliceblue;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        main {
+            width:90%;
+            flex: 1;
+            max-width: 1100px;
+            margin: 2rem auto;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-family: 'Georgia', 'Times New Roman', Times, serif;
+            color: #6d2e2e;
+            font-size: 2rem;
+            margin: 0 0 0.5rem 0;
+        }
+
+        .intro p {
+            color: #7a4962;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        .studio-layout{
+            display: flex;
+            gap: 2rem;
+            align-items: stretch;
+        }
+
+        .face-column {
+            flex: 1 1 50%;
+            background: linear-gradient(145deg, #ebd4e4, #f3dfc8);
+            padding: 1.5rem;
+            border-radius: 18px;
+            box-shadow: 0 6px 20px rgba(100, 45, 45, 0.15);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            
+        }
+
+        .face-stage {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            height: 460px;
+            border-radius: 14px;
+            overflow: hidden;
+            background-color: #e6ccb2;
+            border: 3px solid #fff;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+            cursor:crosshair;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;   
+        }
+
+        .face-stage:hover {
+            box-shadow: 0 8px 22px rgba(100, 45, 45, 0.25);
+        }
+
+        .face-stage img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .stage-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background-color: rgba(255, 255, 255, 0.8);
+            color: #6d2e2e;
+            font-size: 0.85rem;
+            font-weight: bold;
+            padding: 0.35rem 0.85rem;
+            border-radius: 20px;
+        }
+
+        .face-drop {
+            position: absolute;
+            right: 16px;
+            width: 135px;
+            padding: 0.25rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: bold;
+            color: #2b1d1d;
+            border: 2px solid #fff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            opacity: 0.45;
+            transform: scale(0.95);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            white-space: nowrap;
+            cursor: pointer;
+            text-align: center;
+        }
+        .drop-1{
+            top: 16%;
+            background-color: #d8f3dc;
+        }
+
+        .drop-2{
+            top: 28%;
+            background-color: #d8f3dc;
+        }
+
+        .drop-3{
+            top: 40%;
+            background-color: #d8f3dc;
+        }
+
+        .drop-extra{
+            top: 57%;
+            background-color: #d8f3dc;
+            color: #6d2e2e;
+        }
+
+        .face-stage:hover .face-drop {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        .drop-extra:active ~ .overload-message {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translate(-50%, 0);
+        }
+
+        
+        .overload-message {
+            position: absolute;
+            bottom: 14px;
+            left: 50%;
+            transform: translate(-50%, 10px);
+            width: 90%;
+            background-color: rgba(255, 255, 255, 0.95);
+            color: #2b1d1d;
+            padding: 0.75rem 1.2rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid #6d2e2e;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .overload-message strong{
+            display: block;
+            font-family: 'Georgia', 'Times New Roman', Times, serif;
+            color: #6d2e2e;
+            font-size: 1.15rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .overload-message span{
+            font-size: 0.85rem;
+            color: #2b1d1d;
+        }
+
+
+        .face-footer {
+            width: 100%;
+            max-width: 420px;
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .face-footer span{
+            font-size: 0.85rem;
+            color: #6d2e2e;
+            font-weight: bold;
+        }
+
+        @keyframes softPulse {
+            0% { box-shadow: 0 0 0 rgba(255, 255, 255, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(255, 255, 255, 1); }
+            100% { box-shadow: 0 0 0 rgba(255, 255, 255, 0.5); }
+        }
+
+        .action-btn{
+            padding: 0.5rem 1.2rem;
+            font-size: 0.9rem;
+            font-weight: bold;
+            font-family: 'Verdana', Geneva, Tahoma, sans-serif;
+            background-color: #6d2e2e;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.25s ease, transform 0.25s ease;
+            animation: softPulse 2s infinite ease-in-out;
+        }
+
+        .action-btn:hover {
+            background-color: #8c4a6b;
+            transform: scale(1.05);
+        }
+
+        .action-btn:active {
+            transform: scale(0.95);
+        }
+
+        .shelf-column{
+            flex: 1 1 50%;
+            background-color: rgb(198, 129, 183);
+            padding: 1.5rem;
+            border-radius: 18px;
+            box-shadow: 0 6px 20px rgba(100, 45, 45, 0.15);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .shelf-column h2 {
+            font-family: 'Georgia', 'Times New Roman', Times, serif;
+            color: #fff;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .shelf-subtitle {
+            color: #fdf6f0;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .products-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            width: 100%;
+            flex: 1;
+        }
+
+        .product-card {
+            position: relative;
+            flex: 1 1 calc(50% - 1rem);
+            background-color: #fdf6f0;
+            border-radius: 12px;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            border: 2px solid transparent;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            border-color: #6d2e2e;
+        }
+
+        .product-card:active {
+            transform: scale(0.95);
+            background-color: #f3dfc8;
+            border-color: #8c4a6b;
+        }
+
+        .pick-tag {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background-color: #6d2e2e;
+            color: #fdf6f0;
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .product-card:hover .pick-tag {
+            opacity: 1;
+        }
+
+        .product-card img {
+            width: 58px;
+            height: 58px;
+            object-fit: cover;
+            border-radius: 10px;
+            background-color: #ebd4e4;
+            flex-shrink: 0;
+        }
+
+        .product-info h3 {
+            font-family: 'Georgia', 'Times New Roman', Times, serif;
+            font-size: 1rem;
+            margin: 0.5rem 0 0.25rem 0;
+            color: #6d2e2e;
+        }
+
+        .product-info p {
+            font-size: 0.85rem;
+            margin: 0;
+            color: #7a4962;
+        }
+
+        footer {
+            background-color: #6d2e2e;
+            color: aliceblue;
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.85rem;
+            margin-top: auto;
+        }
+
+        @media (max-width: 820px) {
+            .studio-layout {
+                flex-direction: column;
+            }
+
+            .face-column, .shelf-column {
+                flex: 1 1 100%;
+            }
+
+            .products-grid {
+                flex-direction: column;
+            }
+
+            .product-card {
+                flex: 1 1 100%;
+            }
+
+            .face-stage {
+                height: 360px;
+            }
+        }
+        </style>
+</head>
+<body>
+    <header>
+        <p>Karolina Luty &bull; Web Programming- Assignment 2</p>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="assignment1.html">Assignment 1</a></li>
+                <li><a href="assignment2.html">Assignment 2</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <div class="intro">
+            <h1>GlowCheck Layout</h1>
+            <p>Hover over the face to preview active layers, or click &amp; hold "+4 layer (hold)" on the photo to see the overload warning.</p>
+        </div>
+
+        <div class="studio-layout">
+            <section class="face-column">
+                <div class="face-stage">
+                    <span class="stage-badge">Max 3 Layers</span>
+                    <img src="images/face.jpg" alt="Face Image">
+
+                    <span class="face-drop drop-1">1. cleanser</span>
+                    <span class="face-drop drop-2">2. Toner</span>
+                    <span class="face-drop drop-3">3. Serum</span>
+                    <span class="face-drop drop-extra">+ 4th layer (Hold)</span>
+
+
+                    <div class="overload-message">
+                        <strong>too many products!</strong>
+                        <span>Layering more than 3 formulas at once may cause irritation of your skin barrier.</span>
+                    </div>
+                </div>
+                <div class="face-footer">
+                    <span>Hold "+ 4th layer (Hold)" to test limit</span>
+                    <button class="action-btn">reset routine</button>
+                </div>
+            </section>
+
+            <section class="shelf-column">
+                <h2>My 3 skincare products</h2>
+                <p class="shelf-subtitle">Select products to apply to the face preview.</p>
+                <div class="products-grid">
+                    <article class="product-card">
+                        <span class="pick-tag">Selected</span>
+                        <img src="images/product1.avif" alt="Cleanser Product">
+                        <div class="product-info">
+                            <h3>Cleanser</h3>
+                            <p>Gentle, pH-balanced cleansing gel for sensitive skin.</p>
+                        </div>
+                    </article>
+                    <article class="product-card">
+                        <span class="pick-tag">Selected</span>
+                        <img src="images/product2.avif" alt="Toner Product">
+                        <div class="product-info">
+                            <h3>Toner</h3>
+                            <p>Hydrating toner to prep skin for subsequent products.</p>
+                        </div>
+                    </article>
+                    <article class="product-card">
+                        <span class="pick-tag">Selected</span>
+                        <img src="images/product3.webp" alt="Serum Product">
+                        <div class="product-info">
+                            <h3>Serum</h3>
+                            <p>Concentrated treatment serum for targeted skin concerns.</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </div>
+    </main>
+    <footer>
+        Karolina Luty &bull; Web Programming &bull; Assignment 2 &bull; GlowCheck Layout
+    </footer>
+</body>
+</html>
