@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 2 - GlowCheck Layout | Karolina Luty</title>
+    <style>
+        *{
+            box-sizing:border-box;
+
+        }
+        html {
+            font-size: 16px;
+        }
+
+        body {
+            background-color: #fdf6f0;
+            margin: 0;
+            padding: 0;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            color: #2b1d1d;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            coursor: none;
+        }
+
+        header {
+            background-color: brown;
+            color: aliceblue;
+            padding: 1rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+           
+        }
+
+        header p {
+            margin: 0;
+            font-family: Georgia,'Times new Roman', Times, serif;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+        
+        nav ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: aliceblue;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        main {
+            width:90%;
+            flex: 1;
+            max-width: 1100px;
+            margin: 2rem auto;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-family: 'Georgia', 'Times New Roman', Times, serif;
+            color: #6d2e2e;
+            font-size: 2rem;
+            margin: 0 0 0.5rem 0;
+        }
+
+        .intro p {
+            color: #7a4962;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        .studio-layout{
+            display: flex;
+            gap: 2rem;
+            align-items: stretch;
+        }
+
+        .face-column {
+            flex: 1 1 50%;
+            background: linear-gradient(145deg, #ebd4e4, #f3dfc8);
+            padding: 1.5rem;
+            border-radius: 18px;
+            box-shadow: 0 6px 20px rgba(100, 45, 45, 0.15);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            
+        }
+
+        .face-stage {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            height: 460px;
+            border-radius: 14px;
+            overflow: hidden;
+            background-color: #e6ccb2;
+            border: 3px solid #fff;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+            cursor:crosshair;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;   
+        }
+
+       
+        .face-stage img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .stage-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background-color: rgba(255, 255, 255, 0.8);
+            color: #6d2e2e;
+            font-size: 0.85rem;
+            font-weight: bold;
+            padding: 0.35rem 0.85rem;
+            border-radius: 20px;
+        }
+
+        .face-drop {
+            position: absolute;
+            right: 16px;
+            width: 135px;
+            padding: 0.25rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: bold;
+            color: #2b1d1d;
+            border: 2px solid #fff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            opacity: 1;
+            transform: scale(0.95);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            white-space: nowrap;
+            cursor: pointer;
+            text-align: center;
+        }
+        .drop-1{
+            top: 16%;
+            background-color: #d8f3dc;
+        }
+
+        .drop-2{
+            top: 28%;
+            background-color: #d8f3dc;
+        }
+
+        .drop-3{
+            top: 40%;
+            background-color: #d8f3dc;
+        }
+
+        .drop-extra{
+            top: 57%;
+            background-color: #d8f3dc;
+            color: #6d2e2e;
+        }
+
+               
+        .overload-message {
+            position: absolute;
+            bottom: 14px;
+            left: 50%;
+            transform: translate(-50%, 10px);
+            width: 90%;
+            background-color: rgba(255, 255, 255, 0.95);
+            color: #2b1d1d;
+            padding: 0.75rem 1.2rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid #6d2e2e;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .overload-message strong{
+            display: block;
+            font-family: 'Georgia', 'Times New Roman', Times, serif;
+            color: #6d2e2e;
+            font-size: 1.15rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .overload-message span{
+            font-size: 0.85rem;
+            color: #2b1d1d;
+        }
+
+
+        .face-footer {
+            width: 100%;
+            max-width: 420px;
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .face-footer span{
+            font-size: 0.85rem;
+            color: #6d2e2e;
+            font-weight: bold;
+        }
+
+        @keyframes softPulse {
+            0% { box-shadow: 0 0 0 rgba(255, 255, 255, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(255, 255, 255, 1); }
+            100% { box-shadow: 0 0 0 rgba(255, 255, 255, 0.5); }
+        }
+
+        .action-btn{
+            padding: 0.5rem 1.2rem;
+            font-size: 0.9rem;
+            font-weight: bold;
+            font-family: 'Verdana', Geneva, Tahoma, sans-serif;
+            background-color: #6d2e2e;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.25s ease, transform 0.25s ease;
+            animation: softPulse 2s infinite ease-in-out;
+        }
+
+        
+
+        .shelf-column{
+            flex: 1 1 50%;
+            background-color: rgb(198, 129, 183);
+            padding: 1.5rem;
+            border-radius: 18px;
+            box-shadow: 0 6px 20px rgba(100, 45, 45, 0.15);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .shelf-column h2 {
+            font-family: 'Georgia', 'Times New Roman', Times, serif;
+            color: #fff;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .shelf-subtitle {
+            color: #fdf6f0;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .products-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            width: 100%;
+            flex: 1;
+        }
+
+        .product-card {
+            position: relative;
+            flex: 1 1 calc(50% - 1rem);
+            background-color: #fdf6f0;
+            border-radius: 12px;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            border: 2px solid transparent;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        
+        .pick-tag {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background-color: #6d2e2e;
+            color: #fdf6f0;
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+            .product-card img {
+            width: 58px;
+            height: 58px;
+            object-fit: cover;
+            border-radius: 10px;
+            background-color: #ebd4e4;
+            flex-shrink: 0;
+        }
+
+        .product-info h3 {
+            font-family: 'Georgia', 'Times New Roman', Times, serif;
+            font-size: 1rem;
+            margin: 0.5rem 0 0.25rem 0;
+            color: #6d2e2e;
+        }
+
+        .product-info p {
+            font-size: 0.85rem;
+            margin: 0;
+            color: #7a4962;
+        }
+
+        footer {
+            background-color: #6d2e2e;
+            color: aliceblue;
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.85rem;
+            margin-top: auto;
+        }
+
+        @media (max-width: 820px) {
+            .studio-layout {
+                flex-direction: column;
+            }
+
+            .face-column, .shelf-column {
+                flex: 1 1 100%;
+            }
+
+            .products-grid {
+                flex-direction: column;
+            }
+
+            .product-card {
+                flex: 1 1 100%;
+            }
+
+            .face-stage {
+                height: 360px;
+            }
+        }
+        /* showing and hiding elements in JS */
+        .hide {
+            display: none;
+        }
+        /* style for a selected product card  when clicked */
+        .selected-card {
+            background-color: #f3dfc8;
+            border-color: #6d2e2e;
+        }
+        .selected-card .pick-tag {
+            opacity: 1;
+        }
+        /*Note describing the interactive elements*/
+        .js-note {
+            margin-top: 0.5rem;
+            padding: 0.5rem;
+            background-color: #f3dfc8;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: #6d2e2e;
+        }
+        /* Custom cursor */
+        #custom-cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 20px;
+            height: 20px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border: 2px solid #6d2e2e;
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease, background-color 0.25s ease, border-color 0.25s ease;
+            z-index: 10000;
+        }
+
+        #custom-cursor.pressed {
+            width: 30px;
+            height: 30px;
+            background-color: #6d2e2e;
+        }
+
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <p>Karolina Luty &bull; Web Programming- Assignment 3</p>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="assignment1.html">Assignment 1</a></li>
+                <li><a href="assignment2.html">Assignment 2</a></li>
+                <li><a href="assignment3.html">Assignment 3</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <div class="intro">
+            <h1>GlowCheck Layout</h1>
+            <p>Hover over the face to preview active layers, or click &amp; hold "+4 layer (hold)" on the photo to see the overload warning.</p>
+            <p class="js-note"><strong>Interactive JavaScript + CSS elements:</strong> Custom cursor, Click to apply product cards with layer counter, overload alert, and reset button with random color</p>
+
+        </div>
+
+
+        <div class="studio-layout">
+            <section class="face-column">
+                <div class="face-stage">
+                    <span class="stage-badge">Layers:<span id="layer-count">0</span>/3</span>
+                    <img src="images/face.jpg" alt="Face Image">
+
+                    <span id= "drop-1" class="face-drop drop-1 hide">1. cleanser</span>
+                    <span id="drop-2" class="face-drop drop-2 hide">2. Toner</span>
+                    <span id="drop-3" class="face-drop drop-3 hide">3. Serum</span>
+                    <span id="drop-extra" class="face-drop drop-extra hide">+ 4th layer (Hold)</span>
+
+
+                    <div  id="overload-message" class="overload-message hide">
+                        <strong>too many products!</strong>
+                        <span>Layering more than 3 formulas at once may cause irritation of your skin barrier.</span>
+                    </div>
+                </div>
+                <div class="face-footer">
+                    <span>Click products or "+ 4th layer"</span>
+                    <button id= "reset-btn" class="action-btn">reset routine</button>
+                </div>
+            </section>
+
+            <section class="shelf-column">
+                <h2>My 3 skincare products</h2>
+                <p class="shelf-subtitle">Select products to apply to the face preview.</p>
+                <div class="products-grid">
+                    <article id="product-1" class="product-card">
+                        <span class="pick-tag">Selected</span>
+                        <img src="images/Product1.png" alt="Cleanser Product">
+                        <div class="product-info">
+                            <h3>Cleanser</h3>
+                            <p>Gentle, pH-balanced cleansing gel for sensitive skin.</p>
+                        </div>
+                    </article>
+                    <article id="product-2" class="product-card">
+                        <span class="pick-tag">Selected</span>
+                        <img src="images/Product2.jpg" alt="Toner Product">
+                        <div class="product-info">
+                            <h3>Toner</h3>
+                            <p>Hydrating toner to prep skin for subsequent products.</p>
+                        </div>
+                    </article>
+                    <article id="product-3" class="product-card">
+                        <span class="pick-tag">Selected</span>
+                        <img src="images/product3.webp" alt="Serum Product">
+                        <div class="product-info">
+                            <h3>Serum</h3>
+                            <p>Concentrated treatment serum for targeted skin concerns.</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </div>
+    </main>
+    <footer>
+        Karolina Luty &bull; Web Programming &bull; Assignment 3 &bull; GlowCheck Layout
+    </footer>
+    <script>
+        /* Custom cursor */
+        const dot = document.getElementById('cursor-dot');
+        document.addEventListener('mousemove', function(event) {
+            dot.style.transform = 'translate(${event.clientX}px, ${event.clientY}px) translate(-50%, -50%)';
+        });
+        document.addEventListener('mousedown', function() {
+            dot.classList.add('pressed');
+        });
+        document.addEventListener('mouseup', function() {
+            dot.classList.remove('pressed');
+        });
+
+        let count =0;
+        let card1active = false;
+        let card2active = false;
+        let card3active = false;
+
+        const countDisplay = document.getElementById('layer-count');
+        const overloadMsg = document.getElementById('overload-message');
+
+        const card1 = document.getElementById('card-1');
+        const card2 = document.getElementById('card-2');
+        const card3 = document.getElementById('card-3');
+
+        const drop1 = document.getElementById('drop-1');
+        const drop2 = document.getElementById('drop-2');
+        const drop3 = document.getElementById('drop-3');
+        const extraLayer = document.getElementById('extra-layer');
+
+        card1.addEventListener('click', function() {
+            drop1.classList.toggle('hide');
+            card1.classList.toggle('selected-card');
+            if (card1active === false) {
+                count++;
+                card1active = true;
+            } else {
+                count--;
+                card1active = false;
+            }
+            countDisplay.textContent = count;
+        });
+        card2.addEventListener('click', function() {
+            drop2.classList.toggle('hide');
+            card2.classList.toggle('selected-card');
+            if (card2active === false) {
+                count++;
+                card2active = true;
+            } else {
+                count--;
+                card2active = false;
+            }
+            countDisplay.textContent = count;
+        });
+        card3.addEventListener('click', function() {
+            drop3.classList.toggle('hide');
+            card3.classList.toggle('selected-card');
+            if (card3active === false) {
+                count++;
+                card3active = true;
+            } else {
+                count--;
+                card3active = false;
+            }
+            countDisplay.textContent = count;
+        });
+        extraLayer.addEventListener('click', function() {
+            count++;
+            countDisplay.textContent = count;
+            if (count > 3) {
+                overloadMsg.classList.remove('hide');
+            } 
+        });
+        const resetBtn = document.getElementById('reset-btn');
+        resetBtn.addEventListener('mouseout', function() {
+            dot.classList.add('pressed');
+        });
+
+        resetBtn.addEventListener('mousout', function() {
+            dot.classList.remove('pressed');
+        });
+
+        resetBtn.addEventListener('click', function() {
+            count = 0;
+            countDisplay.textContent = count;
+            overloadMsg.classList.add('hide');
+            drop1.classList.add('hide');
+            drop2.classList.add('hide');
+            drop3.classList.add('hide');
+            card1.classList.remove('selected-card');
+            card2.classList.remove('selected-card');
+            card3.classList.remove('selected-card');
+            card1active = false;
+            card2active = false;
+            card3active = false;
+
+            resetBtn.textContent = "reset routine";
+            const hue = Math.floor(Math.random() * 360);
+            resetBtn.style.backgroundColor = `hsl(${hue}, 70%, 40%)`;
+        });
+    </script>
+</body>
+</html>
