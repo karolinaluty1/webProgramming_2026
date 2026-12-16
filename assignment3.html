@@ -113,7 +113,7 @@
             background-color: #e6ccb2;
             border: 3px solid #fff;
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
-            cursor:crosshair;
+            cursor:none;
             transition: transform 0.25s ease, box-shadow 0.25s ease;   
         }
 
@@ -152,7 +152,7 @@
             transform: scale(0.95);
             transition: opacity 0.25s ease, transform 0.25s ease;
             white-space: nowrap;
-            cursor: pointer;
+            cursor: none;
             text-align: center;
         }
         .drop-1{
@@ -240,7 +240,7 @@
             color: #fff;
             border: none;
             border-radius: 8px;
-            cursor: pointer;
+            cursor: none;
             transition: background-color 0.25s ease, transform 0.25s ease;
             animation: softPulse 2s infinite ease-in-out;
         }
@@ -288,7 +288,7 @@
             display: flex;
             align-items: center;
             gap: 0.5rem;
-            cursor: pointer;
+            cursor: none;
             border: 2px solid transparent;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
             transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
@@ -408,7 +408,12 @@
     </style>
 </head>
 <body>
-    <div id="custom-dot"></div>
+    <!-- Assignment 3 interactive elements:
+     1. Custom cursor dot (#cursor-dot) following mousemove and scaling on mousedown/mouseup
+     2. Clicking product cards (#card-1, #card-2, #card-3) toggles face layers and updates #layer-count
+     3. Clicking "+ 4th layer" (#drop-extra) displays #overload-message when count > 3
+     4. Reset button (#reset-btn) resets layers, counter, text, and picks a random hsl background color -->
+    <div id="cursor-dot"></div>
     <header>
         <p>Karolina Luty &bull; Web Programming- Assignment 3</p>
         <nav>
@@ -423,23 +428,19 @@
     <main>
         <div class="intro">
             <h1>GlowCheck Layout</h1>
-            <p>Hover over the face to preview active layers, or click &amp; hold "+4 layer (hold)" on the photo to see the overload warning.</p>
-            <p class="js-note"><strong>Interactive JavaScript + CSS elements:</strong> Custom cursor, Click to apply product cards with layer counter, overload alert, and reset button with random color</p>
-
-        </div>
+            <p>Click on the products below to apply them to the face preview, or click "+ 4th layer" to see what happens.</p>
+            <p class="js-note"><strong>Note:</strong> Added interactions (JavaScript and CSS): custom cursor dot (grows on click), clickable product cards that toggle layers on the face and update the layer counter, an overload warning when adding more than 3 layers, and a reset button that clears everything and changes to a random color.</p>        </div>
 
 
         <div class="studio-layout">
+            <!-- Left column: model face and applied skincare layers -->
             <section class="face-column">
                 <div class="face-stage">
-                    <span class="stage-badge">Layers:<span id="layer-count">0</span>/3</span>
-                    <img src="images/face.jpg" alt="Face Image">
-
+                    <span class="stage-badge">Layers: <span id="layer-count">0</span> / 3</span>                    <img src="images/face.jpg" alt="Face Image">
                     <span id= "drop-1" class="face-drop drop-1 hide">1. cleanser</span>
                     <span id="drop-2" class="face-drop drop-2 hide">2. Toner</span>
                     <span id="drop-3" class="face-drop drop-3 hide">3. Serum</span>
-                    <span id="drop-extra" class="face-drop drop-extra">+ 4th layer (Hold)</span>
-
+                    <span id="drop-extra" class="face-drop drop-extra">+ 4th layer</span>
 
                     <div  id="overload-message" class="overload-message hide">
                         <strong>too many products!</strong>
@@ -452,6 +453,7 @@
                 </div>
             </section>
 
+            <!-- Right column: clickable skincare product cards -->
             <section class="shelf-column">
                 <h2>My 3 skincare products</h2>
                 <p class="shelf-subtitle">Select products to apply to the face preview.</p>
