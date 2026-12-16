@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Assignment 2 - GlowCheck Layout | Karolina Luty</title>
+    <title>Assignment 3 - GlowCheck Layout | Karolina Luty</title>
     <style>
         *{
             box-sizing:border-box;
@@ -23,7 +23,7 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            coursor: none;
+            cursor: none;
         }
 
         header {
@@ -190,7 +190,7 @@
             text-align: center;
             border: 2px solid #6d2e2e;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-            opacity: 0;
+            opacity: 1;
             pointer-events: none;
             transition: opacity 0.25s ease, transform 0.25s ease;
         }
@@ -383,7 +383,7 @@
             color: #6d2e2e;
         }
         /* Custom cursor */
-        #custom-cursor {
+        #cursor-dot {
             position: fixed;
             top: 0;
             left: 0;
@@ -398,7 +398,7 @@
             z-index: 10000;
         }
 
-        #custom-cursor.pressed {
+        #cursor-dot.pressed {
             width: 30px;
             height: 30px;
             background-color: #6d2e2e;
@@ -408,7 +408,7 @@
     </style>
 </head>
 <body>
-
+    <div id="custom-dot"></div>
     <header>
         <p>Karolina Luty &bull; Web Programming- Assignment 3</p>
         <nav>
@@ -438,7 +438,7 @@
                     <span id= "drop-1" class="face-drop drop-1 hide">1. cleanser</span>
                     <span id="drop-2" class="face-drop drop-2 hide">2. Toner</span>
                     <span id="drop-3" class="face-drop drop-3 hide">3. Serum</span>
-                    <span id="drop-extra" class="face-drop drop-extra hide">+ 4th layer (Hold)</span>
+                    <span id="drop-extra" class="face-drop drop-extra">+ 4th layer (Hold)</span>
 
 
                     <div  id="overload-message" class="overload-message hide">
@@ -456,7 +456,7 @@
                 <h2>My 3 skincare products</h2>
                 <p class="shelf-subtitle">Select products to apply to the face preview.</p>
                 <div class="products-grid">
-                    <article id="product-1" class="product-card">
+                    <article id="card-1" class="product-card">
                         <span class="pick-tag">Selected</span>
                         <img src="images/Product1.png" alt="Cleanser Product">
                         <div class="product-info">
@@ -464,7 +464,7 @@
                             <p>Gentle, pH-balanced cleansing gel for sensitive skin.</p>
                         </div>
                     </article>
-                    <article id="product-2" class="product-card">
+                    <article id="card-2" class="product-card">
                         <span class="pick-tag">Selected</span>
                         <img src="images/Product2.jpg" alt="Toner Product">
                         <div class="product-info">
@@ -472,7 +472,7 @@
                             <p>Hydrating toner to prep skin for subsequent products.</p>
                         </div>
                     </article>
-                    <article id="product-3" class="product-card">
+                    <article id="card-3" class="product-card">
                         <span class="pick-tag">Selected</span>
                         <img src="images/product3.webp" alt="Serum Product">
                         <div class="product-info">
@@ -491,7 +491,7 @@
         /* Custom cursor */
         const dot = document.getElementById('cursor-dot');
         document.addEventListener('mousemove', function(event) {
-            dot.style.transform = 'translate(${event.clientX}px, ${event.clientY}px) translate(-50%, -50%)';
+            dot.style.transform = `translate(${event.clientX}px, ${event.clientY}px) translate(-50%, -50%)`;
         });
         document.addEventListener('mousedown', function() {
             dot.classList.add('pressed');
@@ -515,7 +515,7 @@
         const drop1 = document.getElementById('drop-1');
         const drop2 = document.getElementById('drop-2');
         const drop3 = document.getElementById('drop-3');
-        const extraLayer = document.getElementById('extra-layer');
+        const extraLayer = document.getElementById('drop-extra');
 
         card1.addEventListener('click', function() {
             drop1.classList.toggle('hide');
@@ -561,11 +561,11 @@
             } 
         });
         const resetBtn = document.getElementById('reset-btn');
-        resetBtn.addEventListener('mouseout', function() {
+        resetBtn.addEventListener('mouseover', function() {
             dot.classList.add('pressed');
         });
 
-        resetBtn.addEventListener('mousout', function() {
+        resetBtn.addEventListener('mouseout', function() {
             dot.classList.remove('pressed');
         });
 
@@ -583,7 +583,7 @@
             card2active = false;
             card3active = false;
 
-            resetBtn.textContent = "reset routine";
+            resetBtn.textContent = "routine reset!";
             const hue = Math.floor(Math.random() * 360);
             resetBtn.style.backgroundColor = `hsl(${hue}, 70%, 40%)`;
         });
